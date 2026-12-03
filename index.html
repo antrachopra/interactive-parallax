@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BEYOND THE HORIZON — An interactive multi-layered parallax scrolling expedition across deep space and exoplanetary frontiers." />
+  <title>BEYOND THE HORIZON // Interactive Parallax Expedition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Continuous Multi-Depth Starfield Canvas -->
+  <canvas id="cosmos-stars" aria-hidden="true"></canvas>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="horizon-header" id="horizon-header">
+    <div class="header-wrap">
+      <a href="#prologue" class="horizon-brand">
+        <span class="brand-star" aria-hidden="true"></span>
+        <span>BEYOND THE HORIZON</span>
+      </a>
+
+      <nav class="horizon-nav" aria-label="Chapter Navigation">
+        <a href="#prologue" class="h-nav-link active">Prologue</a>
+        <a href="#orbital-drift" class="h-nav-link">Orbital Drift</a>
+        <a href="#exoplanet-descent" class="h-nav-link">Descent</a>
+        <a href="#horizon-array" class="h-nav-link">Discovery</a>
+        <a href="#singularity-gate" class="h-nav-link">Gate</a>
+        <a href="#epilogue" class="h-nav-link h-nav-cta">Join Mission</a>
+      </nav>
+
+      <div class="altitude-hud" aria-live="polite">
+        <span class="alt-label">DIST</span>
+        <span class="alt-value" id="hud-distance">0.00 LY</span>
+      </div>
+
+      <button type="button" class="h-mobile-btn" id="h-mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="h-mobile-drawer" id="h-mobile-drawer" aria-hidden="true">
+      <a href="#prologue" class="h-mob-link">01 // Prologue</a>
+      <a href="#orbital-drift" class="h-mob-link">02 // Orbital Drift</a>
+      <a href="#exoplanet-descent" class="h-mob-link">03 // Exoplanet Descent</a>
+      <a href="#horizon-array" class="h-mob-link">04 // Horizon Array</a>
+      <a href="#singularity-gate" class="h-mob-link">05 // Singularity Gate</a>
+      <a href="#epilogue" class="h-mob-link">06 // Join Mission</a>
+    </div>
+  </header>
+
+  <!-- Right-Side Chapter Progress Rail -->
+  <aside class="progress-rail" aria-label="Scroll Chapter Progress">
+    <div class="rail-track"><div class="rail-fill" id="scroll-rail-fill"></div></div>
+    <a href="#prologue" class="rail-dot active" data-label="01 Prologue" aria-label="Jump to Prologue"></a>
+    <a href="#orbital-drift" class="rail-dot" data-label="02 Orbital" aria-label="Jump to Orbital Drift"></a>
+    <a href="#exoplanet-descent" class="rail-dot" data-label="03 Descent" aria-label="Jump to Exoplanet Descent"></a>
+    <a href="#horizon-array" class="rail-dot" data-label="04 Discovery" aria-label="Jump to Discovery"></a>
+    <a href="#singularity-gate" class="rail-dot" data-label="05 Gate" aria-label="Jump to Singularity Gate"></a>
+    <a href="#epilogue" class="rail-dot" data-label="06 Epilogue" aria-label="Jump to Epilogue"></a>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1: PROLOGUE HERO (5-Layer Depth Parallax)
+         ================================================================ -->
+    <section class="chapter hero-chapter" id="prologue">
+      <!-- Background Nebula Layer (Slow Speed) -->
+      <div class="p-layer layer-nebula" data-speed="0.18">
+        <img src="assets/cosmos-nebula.jpg" alt="" class="full-cover-img" />
+        <div class="nebula-scrim"></div>
+      </div>
+
+      <!-- Mid-Background Eclipsed Sun & Orbital Halo (Medium-Slow Speed) -->
+      <div class="p-layer layer-eclipse" data-speed="0.34" aria-hidden="true">
+        <div class="eclipse-corona"></div>
+        <div class="eclipse-disc"></div>
+      </div>
+
+      <!-- Mid-Ground Orbital Station Silhouette SVG (Medium Speed) -->
+      <div class="p-layer layer-station" data-speed="0.52" aria-hidden="true">
+        <svg viewBox="0 0 1200 400" class="station-svg" preserveAspectRatio="xMidYMid meet">
+          <g opacity="0.72" stroke="#f5b041" stroke-width="1.2" fill="none">
+            <ellipse cx="910" cy="150" rx="145" ry="38" transform="rotate(-14 910 150)" />
+            <ellipse cx="910" cy="150" rx="108" ry="26" transform="rotate(-14 910 150)" stroke="#2ee6a6" />
+            <line x1="720" y1="198" x2="1100" y2="102" />
+            <rect x="896" y="132" width="28" height="36" fill="rgba(12,16,28,0.85)" />
+            <circle cx="910" cy="150" r="6" fill="#f5b041" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Hero Content Typography Layer -->
+      <div class="hero-content-layer p-layer" data-speed="0.22">
+        <div class="horizon-container">
+          <span class="chapter-tag">CHAPTER 01 // DEPARTURE VECTOR 44.8°</span>
+          <h1 class="cinematic-title">
+            <span class="title-line line-top">BEYOND THE</span>
+            <span class="title-line line-bottom">HORIZON</span>
+          </h1>
+          <p class="hero-lead">
+            Scroll downward to descend through five atmospheric strata, cross an uncharted exoplanetary ridge, and pass through the Singularity Gate.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#orbital-drift" class="btn-horizon primary">Begin Descent &darr;</a>
+            <a href="#horizon-array" class="btn-horizon ghost">Mission Telemetry</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground Planetary Ridges (Fastest Parallax Layer) -->
+      <div class="p-layer layer-ridges" data-speed="0.78" aria-hidden="true">
+        <svg viewBox="0 0 1440 340" preserveAspectRatio="none" class="ridge-svg">
+          <path d="M0,220 L180,140 L340,195 L530,105 L720,185 L920,88 L1130,170 L1290,115 L1440,175 L1440,340 L0,340 Z" fill="#070b15" opacity="0.88" />
+          <path d="M0,270 L140,210 L310,255 L480,175 L690,248 L880,160 L1080,235 L1260,185 L1440,240 L1440,340 L0,340 Z" fill="#03050a" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: ORBITAL DRIFT (Multi-Directional Space Parallax)
+         ================================================================ -->
+    <section class="chapter orbital-chapter" id="orbital-drift">
+      <!-- Floating Parallax Spacecraft & Orbital Rings -->
+      <div class="orbital-stage" aria-hidden="true">
+        <div class="orb-ring orb-ring-lg" id="orb-ring-lg"></div>
+        <div class="orb-ring orb-ring-sm" id="orb-ring-sm"></div>
+        <div class="orb-planet" id="orb-planet"></div>
+        <div class="orb-asteroid ast-1" id="ast-1"></div>
+        <div class="orb-asteroid ast-2" id="ast-2"></div>
+      </div>
+
+      <div class="horizon-container orbital-grid">
+        <div class="orbital-copy reveal-block">
+          <span class="chapter-tag">CHAPTER 02 // DEEP ORBITAL DRIFT</span>
+          <h2 class="chapter-heading">Velocity Measured in Silence</h2>
+          <p class="chapter-prose">
+            Beyond the magnetosphere, distance stops behaving linearly. Planetary rings sweep behind the hull at distinct parallax speeds while autonomous beacons chart gravitational eddies ahead of the fleet.
+          </p>
+          <div class="stat-trio">
+            <div class="stat-pill">
+              <span class="s-label">CRUISE VELOCITY</span>
+              <span class="s-val">0.14 c</span>
+            </div>
+            <div class="stat-pill">
+              <span class="s-label">HULL INTEGRITY</span>
+              <span class="s-val">99.7%</span>
+            </div>
+            <div class="stat-pill">
+              <span class="s-label">GRAVITY WELL</span>
+              <span class="s-val">0.08 G</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbital-cards">
+          <article class="strata-card" id="drift-card-1">
+            <span class="strata-idx">LOG // 01</span>
+            <h3>Lagrangian Relay Ring</h3>
+            <p>Three concentric optical relays maintain uninterrupted quantum telemetry across 4.2 light-years of interstellar void.</p>
+          </article>
+          <article class="strata-card" id="drift-card-2">
+            <span class="strata-idx">LOG // 02</span>
+            <h3>Solar-Sail Trajectory</h3>
+            <p>Photon-pressure sails adjust angle dynamically as gravitational parallax shifts against the outer nebula belt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: LAYERED EXOPLANET DESCENT (Scrubbed Flight Path)
+         ================================================================ -->
+    <section class="chapter descent-chapter" id="exoplanet-descent">
+      <div class="descent-bg-wrap" id="descent-bg-wrap">
+        <img src="assets/exoplanet-vista.jpg" alt="Bioluminescent Exoplanet Canyon Vista" class="descent-vista-img" />
+        <div class="descent-atmosphere-overlay"></div>
+      </div>
+
+      <!-- Mid-ground Parallax Mist & Ridge -->
+      <div class="descent-mid-mist" id="descent-mid-mist" aria-hidden="true"></div>
+      <div class="descent-fg-ridge" id="descent-fg-ridge" aria-hidden="true">
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
+          <path d="M0,180 L240,85 L430,165 L650,90 L890,175 L1120,70 L1440,155 L1440,280 L0,280 Z" fill="#03050a" />
+        </svg>
+      </div>
+
+      <!-- Animated Descent Probe moving along scroll -->
+      <div class="descent-probe" id="descent-probe" aria-hidden="true">
+        <svg viewBox="0 0 120 64" width="120" height="64">
+          <polygon points="10,32 58,14 106,32 58,46" fill="#101829" stroke="#2ee6a6" stroke-width="2" />
+          <circle cx="58" cy="30" r="7" fill="#f5b041" />
+          <line x1="0" y1="32" x2="18" y2="32" stroke="#2ee6a6" stroke-width="2" stroke-dasharray="4 3" />
+        </svg>
+        <span class="probe-tag">VANGUARD PROBE // 12.4 KM</span>
+      </div>
+
+      <div class="horizon-container descent-foreground">
+        <div class="descent-card reveal-block">
+          <span class="chapter-tag">CHAPTER 03 // KEPLER-442 ATMOSPHERIC ENTRY</span>
+          <h2 class="chapter-heading">Descending Into Emerald Mist</h2>
+          <p class="chapter-prose">
+            As Vanguard Probe drops beneath the upper cloud ceiling, bioluminescent canyons illuminate dark basalt monoliths. Notice how the foreground canyon wall glides faster than the distant eclipsed moon.
+          </p>
+          <div class="depth-legend">
+            <div class="legend-item"><span class="swatch bg"></span>Sky &amp; Moon Plane (0.2x)</div>
+            <div class="legend-item"><span class="swatch mid"></span>Thermal Mist Stratum (0.5x)</div>
+            <div class="legend-item"><span class="swatch fg"></span>Basalt Foreground (1.0x)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: HORIZON ARRAY (Technology & Discovery Horizontal Parallax)
+         ================================================================ -->
+    <section class="chapter discovery-chapter" id="horizon-array">
+      <div class="horizon-container">
+        <div class="discovery-header reveal-block">
+          <span class="chapter-tag">CHAPTER 04 // TECHNOLOGY &amp; DISCOVERY</span>
+          <h2 class="chapter-heading">Instruments Built for the Unknown</h2>
+          <p class="chapter-prose">Three frontier propulsion and sensing architectures engineered to survive deep-space transit and extreme planetary pressures.</p>
+        </div>
+
+        <div class="discovery-track" id="discovery-track">
+          <article class="tech-panel panel-a">
+            <span class="panel-code">ARRAY // 01</span>
+            <h3>Photonic Star-Sail Matrix</h3>
+            <p>Ultra-thin graphene-gold membranes harness coherent laser beacons to accelerate micro-probes to 14% light speed without onboard propellant.</p>
+            <div class="panel-bar"><span>EFFICIENCY</span><span>97.8%</span></div>
+          </article>
+
+          <article class="tech-panel panel-b">
+            <span class="panel-code">ARRAY // 02</span>
+            <h3>Spectroscopic Bio-Scanner</h3>
+            <p>Sub-surface terahertz interferometry maps liquid aquifers and complex organic polymers beneath 4 kilometers of basalt crust.</p>
+            <div class="panel-bar"><span>RESOLUTION</span><span>0.4 MM</span></div>
+          </article>
+
+          <article class="tech-panel panel-c">
+            <span class="panel-code">ARRAY // 03</span>
+            <h3>Cryo-Resonant Shielding</h3>
+            <p>Active magnetic field coils deflect high-energy cosmic radiation while recycling waste thermal energy into cabin life support.</p>
+            <div class="panel-bar"><span>SHIELDING</span><span>99.94%</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: THE SINGULARITY GATE (Pinned Scrubbed Transition)
+         ================================================================ -->
+    <section class="chapter gate-chapter" id="singularity-gate">
+      <div class="gate-stage" id="gate-stage">
+        <div class="gate-dawn-glow" id="gate-dawn-glow"></div>
+        <div class="gate-ring ring-1" id="gate-ring-1"></div>
+        <div class="gate-ring ring-2" id="gate-ring-2"></div>
+        <div class="gate-ring ring-3" id="gate-ring-3"></div>
+
+        <div class="gate-copy" id="gate-copy">
+          <span class="chapter-tag">CHAPTER 05 // THRESHOLD TRANSITION</span>
+          <h2 class="gate-title">THE SINGULARITY GATE</h2>
+          <p class="gate-sub">Scroll through the aperture as cosmic night dissolves into the solar dawn of a new star system.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: EPILOGUE & CALL TO ACTION
+         ================================================================ -->
+    <section class="chapter epilogue-chapter" id="epilogue">
+      <div class="dawn-horizon-glow" aria-hidden="true"></div>
+      <div class="epilogue-ridge" id="epilogue-ridge" aria-hidden="true">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+          <path d="M0,170 C280,95 520,195 790,115 C1040,45 1260,150 1440,95 L1440,240 L0,240 Z" fill="rgba(7, 11, 22, 0.9)" />
+        </svg>
+      </div>
+
+      <div class="horizon-container epilogue-layout">
+        <div class="epilogue-copy reveal-block">
+          <span class="chapter-tag">CHAPTER 06 // MISSION MANIFEST</span>
+          <h2 class="chapter-heading">Step Across the Next Frontier</h2>
+          <p class="chapter-prose">
+            Every horizon we cross expands the map of human capability. Select your expedition division and generate your Mission Manifest credential for Sector Alpha.
+          </p>
+
+          <div class="role-selector" role="group" aria-label="Select Expedition Division">
+            <button type="button" class="role-btn active" data-role="Cartographer">Cartographer</button>
+            <button type="button" class="role-btn" data-role="Astrophysicist">Astrophysicist</button>
+            <button type="button" class="role-btn" data-role="Horizon Pilot">Horizon Pilot</button>
+          </div>
+        </div>
+
+        <form class="manifest-card" id="manifest-form" novalidate>
+          <div class="manifest-head">
+            <span class="panel-code">EXPEDITION PASS</span>
+            <span class="manifest-division" id="selected-division">CARTOGRAPHER</span>
+          </div>
+          <label class="field-label" for="pioneer-name">PIONEER FULL NAME</label>
+          <input type="text" id="pioneer-name" placeholder="e.g., Aria Sharma" required />
+          <label class="field-label" for="pioneer-email">MISSION COMMS EMAIL</label>
+          <input type="email" id="pioneer-email" placeholder="aria@horizon-lab.org" required />
+          <button type="submit" class="btn-horizon primary full-btn">Issue Boarding Pass</button>
+          <div class="manifest-status" id="manifest-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="horizon-footer">
+    <div class="horizon-container footer-inner">
+      <span>BEYOND THE HORIZON // INTERACTIVE PARALLAX EXPEDITION</span>
+      <span>GSAP SCROLLTRIGGER &bull; MULTI-LAYER DEPTH ENGINE</span>
+    </div>
+  </footer>
+
+  <!-- Local vendored GSAP + ScrollTrigger (works offline & via local server) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
